@@ -1,0 +1,13 @@
+
+from db import get_db_connection
+
+try:
+    connection = get_db_connection()
+
+    if connection.is_connected():
+        print("MySQL Connected Successfully!")
+
+    connection.close()
+
+except Exception as error:
+    print("Database Connection Error:", error)
